@@ -1,0 +1,22 @@
+column,type,description,pre_contact,decision_proposal,rationale
+age,integer,idade,conditional,exclude_primary,atributo demografico potencialmente discriminatorio
+job,categorical,ocupacao,conditional,exclude_primary,proxy socioeconomica e risco de segmentacao discriminatoria
+marital,categorical,estado civil,conditional,exclude_primary,atributo pessoal sem necessidade demonstrada
+education,categorical,escolaridade,conditional,exclude_primary,proxy socioeconomica
+default,categorical,credito em incumprimento,conditional,exclude_primary,informacao financeira sensivel e nao equivale a propensao
+housing,categorical,possui financiamento habitacional,conditional,include_if_known,indicador historico requer snapshot previo
+loan,categorical,possui emprestimo pessoal,conditional,include_if_known,indicador historico requer snapshot previo
+contact,categorical,meio ultimo contato,uncertain,exclude,ultimo contato nao necessariamente definido na selecao
+month,categorical,mes ultimo contato,uncertain,exclude,ultimo contato nao necessariamente definido na selecao
+day_of_week,categorical,dia da semana ultimo contato,uncertain,exclude,ultimo contato nao necessariamente definido na selecao
+duration,integer,duracao ultimo contato em segundos,no,exclude,leakage explicito
+campaign,integer,numero contatos na campanha inclui ultimo contato,no,exclude,ultimo contato incluido risco de usar futuro
+pdays,integer,dias desde contato campanha anterior;999 significa sem contato,yes_conditional,include,informacao de campanha anterior; tratar sentinela
+previous,integer,numero contatos antes desta campanha,yes_conditional,include,informacao de campanha anterior
+poutcome,categorical,resultado da campanha anterior,yes_conditional,include,resultado anterior nao e alvo atual
+emp.var.rate,float,variacao do emprego trimestral,uncertain,exclude_primary,dado historico sem garantia de publicacao no momento da decisao
+cons.price.idx,float,indice precos consumidor mensal,uncertain,exclude_primary,dado historico sem garantia de publicacao no momento da decisao
+cons.conf.idx,float,indice confianca consumidor mensal,uncertain,exclude_primary,dado historico sem garantia de publicacao no momento da decisao
+euribor3m,float,taxa euribor 3 meses diaria,uncertain,exclude_primary,dado historico sem garantia de publicacao no momento da decisao
+nr.employed,float,numero empregados trimestral,uncertain,exclude_primary,dado historico sem garantia de publicacao no momento da decisao
+y,categorical,assinatura de deposito a prazo,no,target,yes=1;no=0; nunca entrada

@@ -1,0 +1,128 @@
+{
+  "protocol_id": "PROTO-001",
+  "dataset_path": "data/bank-additional-full.csv",
+  "dataset_sha256": "74adfc578bf77a7ff4bb1ba4a9f8709d9e3c6907342959c2c8416847e0afb4d8",
+  "rows": 41188,
+  "delimiter": ";",
+  "target": "y",
+  "target_mapping": {
+    "no": 0,
+    "yes": 1
+  },
+  "seed": 42,
+  "split_method": "chronological_contiguous",
+  "train_stop": 24712,
+  "validation_stop": 32950,
+  "test_stop": 41188,
+  "split_index_hash_encoding": "ASCII decimal original zero-based index followed by LF, one index per line; SHA-256",
+  "split_index_hashes": {
+    "train": "9a8b27fb28152a1c768f22a3c60e82744bffebc930d3b1dda6315525116ea2c9",
+    "validation": "b6efe610a9255f6b59e6672240213a0c4602a1f19625c51238b7564e29a09772",
+    "test": "d3774a1db966d2c88791da309af19eaafa74b2359901592f2cb924dcf50de72a"
+  },
+  "features": [
+    "housing",
+    "loan",
+    "pdays",
+    "previous",
+    "poutcome"
+  ],
+  "categorical_features": [
+    "housing",
+    "loan",
+    "poutcome"
+  ],
+  "numeric_features": [
+    "pdays_no_previous",
+    "pdays_observed",
+    "previous"
+  ],
+  "pdays_transform": {
+    "sentinel": 999,
+    "indicator": "pdays_no_previous",
+    "observed": "pdays_observed",
+    "sentinel_replacement": 0
+  },
+  "preprocessing": {
+    "fit_scope": "train_only",
+    "categorical_imputer": "constant",
+    "categorical_missing_fill": "__missing__",
+    "categorical_encoder": "onehot",
+    "handle_unknown": "ignore",
+    "numeric_imputer": "median",
+    "numeric_scaler": "standard"
+  },
+  "models": {
+    "baseline": {
+      "strategy": "prior"
+    },
+    "logistic": {
+      "solver": "lbfgs",
+      "C": 1.0,
+      "max_iter": 1000,
+      "class_weight": null
+    },
+    "random_forest": {
+      "n_estimators": 200,
+      "max_depth": 8,
+      "min_samples_leaf": 20,
+      "class_weight": null,
+      "n_jobs": 1
+    }
+  },
+  "selection": {
+    "primary": "average_precision",
+    "tie_order": [
+      "baseline",
+      "logistic",
+      "random_forest"
+    ],
+    "tie_rule": "exact_max_ap_then_order",
+    "fit_after_selection": "none"
+  },
+  "threshold": {
+    "rule": "max_validation_f1",
+    "tie": "largest_threshold",
+    "candidate": "unique_validation_scores_plus_0_and_1",
+    "comparison": ">="
+  },
+  "rank": {
+    "fractions": [
+      0.1,
+      0.2
+    ],
+    "k_rounding": "ceil",
+    "tie_break": "sha256(seed:index) ascending",
+    "tie_collision_fallback": "original_index ascending",
+    "score_definition": "100*raw_model_estimate",
+    "score_semantics": "uncalibrated ranking score"
+  },
+  "evaluation": {
+    "primary": "average_precision",
+    "secondary": [
+      "roc_auc",
+      "precision",
+      "recall",
+      "f1",
+      "accuracy",
+      "confusion_matrix",
+      "brier_score",
+      "precision_at_k",
+      "recall_at_k",
+      "lift_at_k",
+      "gains_at_k"
+    ],
+    "zero_division": 0,
+    "reliability_bins": 10,
+    "calibration_method": "none",
+    "final_selection_changes_prohibited": true
+  },
+  "environment_observed": {
+    "python": "3.12.16",
+    "pandas": "2.2.3",
+    "numpy": "2.3.5",
+    "scikit-learn": "1.8.0"
+  },
+  "test_evaluation_count": 0,
+  "review_status": "pending_independent_QA"
+}
