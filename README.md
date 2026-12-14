@@ -1,6 +1,6 @@
 # Marketing Score
 
-Projeto integrador de Elvis Cezar Sprot. O piloto usa a base pública UCI Bank Marketing para estudar a priorização retrospectiva de registros de campanhas de depósito a prazo. O relatório descreve o método, os resultados e as limitações. Os arquivos deste repositório são o conjunto final para apresentação e reprodução técnica.
+O piloto usa a base pública UCI Bank Marketing para estudar a priorização retrospectiva de registros de campanhas de depósito a prazo. O relatório descreve o método, os resultados e as limitações. Os arquivos deste repositório são o conjunto final para apresentação e reprodução técnica.
 
 ## Arquivos de entrega
 
@@ -34,4 +34,3 @@ O teste contém 8.238 registros, dos quais 2.540 positivos. A regressão logíst
 
 A fonte da base é Moro, S., Rita, P. e Cortez, P. (2014), *Bank Marketing*, UCI Machine Learning Repository, DOI 10.24432/C5K306, licença CC BY 4.0. O relatório e `research/references.bib` reúnem as demais fontes citadas.
 
-O link da gravação deve ser inserido no relatório editável antes da submissão.
